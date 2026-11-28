@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Github, Linkedin, Mail, Shield, Heart, ArrowUp, Lock, FileText, Globe } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp, Shield } from 'lucide-react';
 import { LegalModal } from './LegalModal';
 
 interface FooterProps {
@@ -18,145 +18,78 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenNotFound }) =
     setLegalModalOpen(true);
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const year = new Date().getFullYear();
 
   return (
     <>
-      <footer
-        style={{
-          backgroundColor: '#07090e',
-          borderColor: 'var(--border-color)',
-        }}
-        className="border-t text-slate-400 text-xs relative transition-colors duration-400"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            {/* Left Branding */}
-            <div className="text-center md:text-left space-y-1.5">
-              <div className="flex items-center justify-center md:justify-start gap-2.5">
-                <span className="font-extrabold text-white text-base font-heading">
-                  {hero.name}
+      <footer className="relative border-t border-[rgba(212,176,122,0.15)] pt-12 pb-8 shiny-surface overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[rgba(212,176,122,0.35)] to-transparent pointer-events-none" aria-hidden="true" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-3">
+                <span className="relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+                  <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#D4B07A] via-[#C9A86C] to-[#A8895C] opacity-90" />
+                  <span className="absolute inset-[1px] rounded-[10px] bg-[var(--bg-primary)]/92" />
+                  <span className="relative text-[11px] font-bold tracking-wide text-[var(--accent-primary)] font-heading">ZM</span>
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-950/80 text-blue-400 border border-blue-800/40 font-semibold">
-                  Zubair.dev
-                </span>
+                <div>
+                  <div className="text-sm font-semibold text-[var(--text-primary)]">{hero.name}</div>
+                  <div className="text-[11px] font-mono tracking-[0.08em] uppercase text-[var(--text-muted)] mt-0.5">Full Stack & AI Engineer</div>
+                </div>
               </div>
-              <p className="text-slate-400 text-xs max-w-md">
-                Full-Stack Web Architectures &amp; Applied AI Systems • SSUET Karachi
+              <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
+                Building clean web applications, Python backends, and practical AI-driven products.
               </p>
             </div>
 
-            {/* Middle Socials */}
-            <div className="flex items-center gap-3">
-              <a
-                href={hero.socials.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="p-2.5 rounded-xl bg-[#0e1420] hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-all hover:scale-105"
-                aria-label="GitHub Profile"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={hero.socials.linkedin}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="p-2.5 rounded-xl bg-[#0e1420] hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-all hover:scale-105"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${hero.socials.email}`}
-                className="p-2.5 rounded-xl bg-[#0e1420] hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 transition-all hover:scale-105"
-                aria-label="Send Direct Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-              <button
-                onClick={scrollToTop}
-                className="p-2.5 rounded-xl bg-[#0e1420] hover:bg-slate-800 text-slate-400 hover:text-blue-400 border border-slate-800 transition-all hover:scale-105 cursor-pointer"
-                title="Scroll to top"
-                aria-label="Scroll to top"
-              >
-                <ArrowUp className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Right Meta Links */}
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-3.5 text-slate-400 text-xs">
-              <button
-                onClick={() => openLegal('privacy')}
-                className="hover:text-blue-300 transition-colors cursor-pointer"
-              >
-                Privacy Policy
-              </button>
-
-              <span className="text-slate-700">•</span>
-
-              <button
-                onClick={() => openLegal('terms')}
-                className="hover:text-blue-300 transition-colors cursor-pointer"
-              >
-                Terms of Service
-              </button>
-
-              <span className="text-slate-700">•</span>
-
-              <a
-                href="/sitemap.xml"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="hover:text-slate-200 transition-colors"
-              >
-                Sitemap
-              </a>
-
-              <span className="text-slate-700">•</span>
-
-              {onOpenNotFound && (
-                <>
+            <div className="md:col-span-4">
+              <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--text-muted)]">Navigate</div>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {['About', 'Skills', 'Projects', 'Education', 'Contact'].map((item) => (
                   <button
-                    onClick={onOpenNotFound}
-                    className="hover:text-amber-400 transition-colors cursor-pointer font-mono text-[11px]"
+                    key={item}
+                    onClick={() => {
+                      const el = document.getElementById(item.toLowerCase());
+                      if (!el) return;
+                      const top = el.getBoundingClientRect().top + window.pageYOffset - 88;
+                      window.scrollTo({ top, behavior: 'smooth' });
+                    }}
+                    className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors"
                   >
-                    404 Page
+                    {item}
                   </button>
-                  <span className="text-slate-700">•</span>
-                </>
-              )}
+                ))}
+              </div>
+            </div>
 
-              <button
-                onClick={onOpenAdmin}
-                className="flex items-center gap-1.5 hover:text-blue-300 text-slate-400 transition-colors cursor-pointer"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>{isAdminLoggedIn ? 'Admin CMS' : 'Admin Login'}</span>
+            <div className="md:col-span-3 md:flex md:flex-col md:items-end">
+              <div className="text-xs font-mono uppercase tracking-[0.12em] text-[var(--text-muted)]">Connect</div>
+              <div className="mt-3 flex items-center gap-2">
+                <a href={hero.socials.github} target="_blank" rel="noreferrer noopener" className="shiny-surface p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors" aria-label="GitHub"><Github className="w-4 h-4" /></a>
+                <a href={hero.socials.linkedin} target="_blank" rel="noreferrer noopener" className="shiny-surface p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors" aria-label="LinkedIn"><Linkedin className="w-4 h-4" /></a>
+                <a href={`mailto:${hero.socials.email}`} className="shiny-surface p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors" aria-label="Email"><Mail className="w-4 h-4" /></a>
+                <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="shiny-surface p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors" aria-label="Scroll to top"><ArrowUp className="w-4 h-4" /></button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
+            <div>© {year} {hero.name}. All rights reserved.</div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button onClick={() => openLegal('privacy')} className="hover:text-[var(--accent-primary)] transition-colors">Privacy</button>
+              <button onClick={() => openLegal('terms')} className="hover:text-[var(--accent-primary)] transition-colors">Terms</button>
+              <a href="/sitemap.xml" target="_blank" rel="noreferrer noopener" className="hover:text-[var(--accent-primary)] transition-colors">Sitemap</a>
+              {onOpenNotFound && <button onClick={onOpenNotFound} className="hover:text-[var(--accent-primary)] transition-colors">404</button>}
+              <button onClick={onOpenAdmin} className="inline-flex items-center gap-1.5 hover:text-[var(--accent-primary)] transition-colors">
+                <Shield className="w-3.5 h-3.5" />
+                {isAdminLoggedIn ? 'Admin CMS' : 'Admin'}
               </button>
             </div>
           </div>
-
-          <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
-            <div>
-              &copy; {new Date().getFullYear()} Zubair Mehmood. All rights reserved. Zero tracking cookies • Production Grade.
-            </div>
-            <div className="font-mono text-slate-500">
-              Sir Syed University of Engineering &amp; Technology, Karachi
-            </div>
-          </div>
-
         </div>
       </footer>
-
-      {/* Comprehensive Legal & Transparency Modal */}
-      <LegalModal
-        isOpen={legalModalOpen}
-        initialTab={legalTab}
-        onClose={() => setLegalModalOpen(false)}
-      />
+      <LegalModal isOpen={legalModalOpen} initialTab={legalTab} onClose={() => setLegalModalOpen(false)} />
     </>
   );
 };

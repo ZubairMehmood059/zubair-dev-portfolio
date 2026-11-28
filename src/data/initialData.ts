@@ -20,7 +20,7 @@ export const initialHeroData: HeroData = {
   title: 'Software Engineering Student | Full-Stack Developer | Python Developer | AI Product Engineer',
   headline: 'Building practical software, intelligent products, and experiences that matter.',
   supportingBio: 'Software Engineering student with 2+ years of hands-on development experience. Dedicated to architecting responsive web applications, robust Python backends, and modern AI-driven solutions through project-centric engineering.',
-  avatarUrl: '/images/zubair_portrait.jpg',
+  avatarUrl: '/images/profile.png',
   availabilityStatus: 'Open to Engineering Roles & High-Impact Projects',
   resumeUrl: '#download-cv',
   socials: {
@@ -220,7 +220,7 @@ export const initialProjects: ProjectItem[] = [
     slug: 'nexa-homes-grid',
     tagline: 'Modern responsive real estate grid architecture and property discovery platform.',
     category: 'Frontend',
-    imageUrl: '/images/web_utilities.jpg',
+    imageUrl: '/images/nexa-home.jpg',
     technologies: ['React', 'JavaScript', 'HTML5', 'CSS Grid', 'Flexbox', 'Responsive Design'],
     githubUrl: 'https://github.com/ZubairMehmood059/Nexa-Homes-Grid',
     liveUrl: '',
@@ -244,7 +244,7 @@ export const initialProjects: ProjectItem[] = [
         'Delivered an elegant, high-converting property discovery UI with zero visual layout shift',
         'Showcases strong expertise in modern frontend styling and responsive UI architecture'
       ],
-      galleryImages: ['/images/web_utilities.jpg']
+      galleryImages: ['/images/nexa-home.jpg']
     }
   }
 ];
@@ -383,7 +383,7 @@ export const initialMedia: MediaItem[] = [
   { id: 'med-2', name: 'netflix_clone.jpg', url: '/images/netflix_clone.jpg', size: '723 KB', uploadedAt: '2026-09-14', type: 'image/jpeg', inUseBy: ['Project: Netflix Clone'] },
   { id: 'med-3', name: 'typenovax.jpg', url: '/images/typenovax.jpg', size: '766 KB', uploadedAt: '2026-09-14', type: 'image/jpeg', inUseBy: ['Project: Type-NovaX'] },
   { id: 'med-4', name: 'digital_inheritance.jpg', url: '/images/digital_inheritance.jpg', size: '626 KB', uploadedAt: '2026-09-14', type: 'image/jpeg', inUseBy: ['Project: Digital_Inheritance_System'] },
-  { id: 'med-5', name: 'web_utilities.jpg', url: '/images/web_utilities.jpg', size: '493 KB', uploadedAt: '2026-09-14', type: 'image/jpeg', inUseBy: ['Project: Nexa-Homes-Grid'] },
+  { id: 'med-5', name: 'nexa-home.jpg', url: '/images/nexa-home.jpg', size: '56 KB', uploadedAt: '2026-09-14', type: 'image/jpeg', inUseBy: ['Project: Nexa-Homes-Grid'] },
 ];
 
 export const initialSEO: SEOConfig = {

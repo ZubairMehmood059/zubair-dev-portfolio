@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal, Home, ArrowLeft, RefreshCw, Layers, Sparkles, X } from 'lucide-react';
+import { Home, Layers, X } from 'lucide-react';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 interface NotFoundModalProps {
   isOpen: boolean;
@@ -8,6 +9,7 @@ interface NotFoundModalProps {
 }
 
 export const NotFoundModal: React.FC<NotFoundModalProps> = ({ isOpen, onClose }) => {
+  useModalBehavior(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleReturnHome = () => {
@@ -18,105 +20,20 @@ export const NotFoundModal: React.FC<NotFoundModalProps> = ({ isOpen, onClose })
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.92, y: 16 }}
-          transition={{ duration: 0.25 }}
-          className="relative w-full max-w-xl rounded-3xl bg-[#0e1420] border border-blue-500/30 shadow-2xl shadow-blue-500/10 overflow-hidden text-left"
-        >
-          {/* Top Decorative Terminal Bar */}
-          <div className="flex items-center justify-between px-5 py-3.5 bg-[#111722] border-b border-slate-800">
-            <div className="flex items-center gap-2">
-              <div className="flex gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
-              </div>
-              <span className="text-xs font-mono text-slate-400 ml-2">
-                error://404_matrix_coordinates_not_found
-              </span>
-            </div>
-
-            <button
-              onClick={onClose}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-              aria-label="Close Error Modal"
-            >
-              <X className="w-4 h-4" />
-            </button>
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60" onClick={onClose} role="dialog" aria-modal="true" aria-label="Page not found">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.2 }} className="relative w-full max-w-lg shiny-card rounded-[12px] bg-[var(--bg-primary)] overflow-hidden" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-color)]">
+            <span className="text-sm font-mono text-[var(--text-muted)]">404</span>
+            <button onClick={onClose} className="p-2 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card)]" aria-label="Close"><X className="w-4 h-4" /></button>
           </div>
-
-          {/* Modal Content */}
-          <div className="p-6 sm:p-8 space-y-6">
-            
-            {/* Big 404 Glitch Style Display */}
-            <div className="flex items-baseline gap-3">
-              <span className="text-6xl sm:text-7xl font-extrabold font-heading text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-300">
-                404
-              </span>
-              <div className="space-y-1">
-                <div className="text-xs font-mono uppercase tracking-widest text-blue-400 font-semibold">
-                  Route Coordinate Error
-                </div>
-                <div className="text-sm font-semibold text-white">
-                  Target Resource Does Not Exist
-                </div>
-              </div>
+          <div className="p-6 sm:p-7">
+            <h2 className="text-2xl font-semibold text-[var(--text-primary)] tracking-tight">Page not found</h2>
+            <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">The page or section you requested doesn’t exist. You can return home or jump to a main section.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button onClick={handleReturnHome} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[var(--accent-primary)] text-[var(--accent-text-contrast)] text-sm font-medium"><Home className="w-4 h-4" /> Go home</button>
+              <button onClick={() => { onClose(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[var(--border-color)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><Layers className="w-4 h-4" /> Projects</button>
+              <button onClick={() => { onClose(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[var(--border-color)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Contact</button>
             </div>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              The matrix node or section you requested is not mapped within this developer portfolio. 
-              The system is functioning normally; please return to the primary coordinates below.
-            </p>
-
-            {/* Terminal Diagnostic Box */}
-            <div className="p-4 rounded-xl bg-[#07090e] border border-slate-800 font-mono text-[11px] text-slate-400 space-y-1.5">
-              <div className="text-emerald-400">&gt; HTTP/2.0 404 Not Found</div>
-              <div>&gt; Host: zubair.dev (Karachi, PK)</div>
-              <div>&gt; Engine: Vite 6.2 + React 19 + TypeScript</div>
-              <div className="text-violet-400">&gt; Status: All core projects &amp; APIs remain operational</div>
-            </div>
-
-            {/* Quick Navigation Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                onClick={handleReturnHome}
-                style={{
-                  background: 'var(--accent-gradient)',
-                  boxShadow: '0 4px 18px var(--accent-glow)',
-                }}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white hover:scale-[1.02] transition-transform cursor-pointer"
-              >
-                <Home className="w-4 h-4" />
-                <span>Return to Home Orbit</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  onClose();
-                  const el = document.getElementById('projects');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition-colors cursor-pointer"
-              >
-                <Layers className="w-4 h-4 text-blue-400" />
-                <span>Jump to Projects</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  onClose();
-                  const el = document.getElementById('contact');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-slate-300 border border-slate-800 font-medium text-xs transition-colors cursor-pointer"
-              >
-                <span>Report Broken Link</span>
-              </button>
-            </div>
-
           </div>
         </motion.div>
       </div>

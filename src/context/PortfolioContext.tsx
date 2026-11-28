@@ -199,6 +199,13 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
             parsed.socials.linkedin = 'https://www.linkedin.com/in/zubair-mehmood-513470330';
           }
         }
+        if (
+          !parsed.avatarUrl ||
+          parsed.avatarUrl === '/images/zubair_portrait.jpg' ||
+          parsed.avatarUrl.includes('zubair_portrait')
+        ) {
+          parsed.avatarUrl = '/images/profile.png';
+        }
         return parsed;
       } catch (e) {
         console.error(e);
@@ -342,49 +349,57 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
     const root = document.documentElement;
     root.setAttribute('data-theme', theme.preset);
 
-    // If custom colors are set in theme, override CSS variables on root style
+    const hexToRgb = (hex: string) => {
+      const value = hex.replace('#', '');
+      if (![3, 6].includes(value.length)) return null;
+      const full = value.length === 3 ? value.split('').map((c) => c + c).join('') : value;
+      const num = parseInt(full, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    };
+    const contrastFor = (hex: string) => {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return '#141416';
+      const lum = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
+      return lum > 0.62 ? '#141416' : '#f5f5f5';
+    };
+
     if (theme.customColors?.primary) {
       const primary = theme.customColors.primary;
       root.style.setProperty('--accent-primary', primary);
-      root.style.setProperty('--accent-glow', `${primary}40`);
-      root.style.setProperty('--accent-subtle', `${primary}18`);
-      root.style.setProperty('--accent-border', `${primary}50`);
+      root.style.setProperty('--accent-gradient', primary);
+      root.style.setProperty('--accent-glow', 'transparent');
+      root.style.setProperty('--accent-subtle', `${primary}1f`);
+      root.style.setProperty('--accent-border', `${primary}47`);
+      root.style.setProperty('--accent-text-contrast', contrastFor(primary));
     } else {
       root.style.removeProperty('--accent-primary');
+      root.style.removeProperty('--accent-gradient');
       root.style.removeProperty('--accent-glow');
       root.style.removeProperty('--accent-subtle');
       root.style.removeProperty('--accent-border');
+      root.style.removeProperty('--accent-text-contrast');
     }
 
     if (theme.customColors?.accent) {
       const accent = theme.customColors.accent;
-      const primary = theme.customColors.primary || theme.primaryColor || '#06b6d4';
       root.style.setProperty('--accent-secondary', accent);
-      root.style.setProperty('--accent-gradient', `linear-gradient(135deg, ${primary} 0%, ${accent} 100%)`);
+      root.style.setProperty('--accent-tertiary', accent);
     } else {
       root.style.removeProperty('--accent-secondary');
-      root.style.removeProperty('--accent-gradient');
+      root.style.removeProperty('--accent-tertiary');
     }
 
-    // Accent text contrast
-    if (theme.preset === 'crimson-cyber') {
-      root.style.setProperty('--accent-text-contrast', '#ffffff');
-    } else {
-      root.style.setProperty('--accent-text-contrast', '#030712');
-    }
-
-    // Border radius handling
     if (theme.borderRadius) {
       const radiusMap: Record<string, string> = {
-        'sm': '0.375rem',
-        'md': '0.5rem',
-        'lg': '0.75rem',
-        'xl': '1rem',
-        'rounded-lg': '0.5rem',
-        'rounded-xl': '0.75rem',
-        'rounded-2xl': '1rem',
+        sm: '6px',
+        md: '8px',
+        lg: '10px',
+        xl: '12px',
+        'rounded-lg': '8px',
+        'rounded-xl': '10px',
+        'rounded-2xl': '12px',
       };
-      root.style.setProperty('--card-radius', radiusMap[theme.borderRadius] || '1rem');
+      root.style.setProperty('--card-radius', radiusMap[theme.borderRadius] || '12px');
     }
   }, [theme]);
 
@@ -436,22 +451,28 @@ export const PortfolioProvider: React.FC<{ children: ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.SEO, JSON.stringify(seo));
     if (typeof document !== 'undefined') {
+      const setMeta = (selector: string, attr: 'content' | 'href', value?: string) => {
+        if (!value) return;
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, value);
+      };
       const pageTitle = seo.metaTitle || seo.title;
-      if (pageTitle) {
-        document.title = pageTitle;
-      }
       const desc = seo.metaDescription || seo.description;
-      if (desc) {
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) metaDesc.setAttribute('content', desc);
-        const ogDesc = document.querySelector('meta[property="og:description"]');
-        if (ogDesc) ogDesc.setAttribute('content', desc);
-      }
       const ogTitle = seo.ogTitle || pageTitle;
-      if (ogTitle) {
-        const ogTitleEl = document.querySelector('meta[property="og:title"]');
-        if (ogTitleEl) ogTitleEl.setAttribute('content', ogTitle);
-      }
+      const ogDesc = seo.ogDescription || desc;
+      const ogImage = seo.ogImageUrl || seo.ogImage;
+      const keywords = Array.isArray(seo.keywords) ? seo.keywords.join(', ') : seo.keywords;
+      if (pageTitle) document.title = pageTitle;
+      setMeta('meta[name="description"]', 'content', desc);
+      setMeta('meta[name="keywords"]', 'content', keywords);
+      setMeta('meta[name="robots"]', 'content', seo.robotsIndexing === false ? 'noindex, nofollow' : 'index, follow');
+      setMeta('meta[property="og:title"]', 'content', ogTitle);
+      setMeta('meta[property="og:description"]', 'content', ogDesc);
+      setMeta('meta[property="og:image"]', 'content', ogImage);
+      setMeta('meta[property="twitter:title"]', 'content', ogTitle);
+      setMeta('meta[property="twitter:description"]', 'content', ogDesc);
+      setMeta('meta[property="twitter:image"]', 'content', ogImage);
+      setMeta('link[rel="canonical"]', 'href', seo.canonicalUrl);
     }
   }, [seo]);
 
