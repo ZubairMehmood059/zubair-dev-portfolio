@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { Menu, X, Download, Shield, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -12,6 +12,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
   const { activeSection, setActiveSection, setIsResumeModalOpen, isAdminLoggedIn, isPreviewMode, togglePreviewMode } = usePortfolio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,6 +36,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [setActiveSection]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
@@ -47,13 +73,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
   ];
 
   const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
     setActiveSection(id);
     setMobileMenuOpen(false);
-    const el = document.getElementById(id);
     if (!el) return;
+
     const offset = 88;
-    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
+    const scroll = () => {
+      const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    };
+
+    // Let the mobile menu close/layout settle before scrolling.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(scroll);
+    });
   };
 
   return (
@@ -66,25 +100,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
       )}
 
       <header
+        ref={headerRef}
         className={`fixed left-0 right-0 z-40 transition-all duration-300 ${isPreviewMode ? 'top-9' : 'top-0'} ${isScrolled ? 'bg-[var(--bg-primary)]/95 border-b border-[rgba(212,176,122,0.18)] shadow-[0_4px_24px_rgba(212,176,122,0.04)]' : 'bg-transparent border-b border-transparent hover:bg-[var(--bg-primary)]/40'}`}
         style={{ backdropFilter: isScrolled ? 'blur(10px)' : undefined }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <button onClick={() => scrollTo('home')} className="flex items-center gap-3 text-left group" aria-label="Go to home">
-            <span className="relative w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
-              <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#D4B07A] via-[#C9A86C] to-[#A8895C] opacity-90 group-hover:opacity-100 transition-opacity" />
-              <span className="absolute inset-[1px] rounded-[11px] bg-[var(--bg-primary)]/90" />
-              <span className="absolute inset-0 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]" />
-              <svg viewBox="0 0 32 32" className="relative w-6 h-6" aria-hidden="true">
-                <defs>
-                  <linearGradient id="zm-gold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#E0C48F" />
-                    <stop offset="100%" stopColor="#A8895C" />
-                  </linearGradient>
-                </defs>
-                <text x="16" y="20" textAnchor="middle" fontSize="12" fontWeight="700" fontFamily="Syne, Plus Jakarta Sans, sans-serif" fill="url(#zm-gold)" letterSpacing="0.5">ZM</text>
-              </svg>
-              <span className="absolute -inset-1 rounded-xl bg-[rgba(212,176,122,0.15)] blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shrink-0 border border-[rgba(212,176,122,0.3)] bg-[var(--bg-card)] shadow-[0_0_0_1px_rgba(212,176,122,0.1)] group-hover:border-[rgba(212,176,122,0.5)] transition-colors duration-300">
+              <img
+                src="/images/navbar-logo.jpg"
+                alt="Zubair Mehmood logo"
+                className="w-full h-full object-cover"
+                loading="eager"
+                decoding="async"
+              />
+              <span className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/5 pointer-events-none" />
             </span>
             <div className="leading-none min-w-0">
               <div className="text-sm sm:text-[15px] font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">Zubair Mehmood</div>
@@ -124,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
             })}
           </nav>
 
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <ShinyButton size="sm" onClick={() => setIsResumeModalOpen(true)} className="inline-flex items-center gap-2">
               <Download className="w-3.5 h-3.5" /> Resume
             </ShinyButton>
@@ -136,9 +166,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
             </button>
           </div>
 
-          <div className="flex sm:hidden items-center gap-2">
-            <button onClick={() => setIsResumeModalOpen(true)} className="p-2 rounded-md border border-[var(--border-color)] text-[var(--text-secondary)]" aria-label="Resume"><Download className="w-4 h-4" /></button>
-            <button onClick={() => setMobileMenuOpen((v) => !v)} className="p-2 rounded-md border border-[var(--border-color)] text-[var(--text-secondary)]" aria-label="Toggle menu">
+          <div className="flex lg:hidden items-center gap-2">
+            <button onClick={() => setIsResumeModalOpen(true)} className="p-2 rounded-md border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors" aria-label="Resume"><Download className="w-4 h-4" /></button>
+            <button
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="p-2 rounded-md border border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
+            >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
@@ -146,7 +182,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
 
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="sm:hidden border-t border-[rgba(212,176,122,0.18)] bg-[var(--bg-primary)]/98 backdrop-blur-md overflow-hidden shiny-surface">
+            <motion.div
+              id="mobile-nav"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden border-t border-[rgba(212,176,122,0.18)] bg-[var(--bg-primary)]/98 backdrop-blur-md overflow-hidden shiny-surface"
+            >
               <div className="px-4 py-4 grid grid-cols-2 gap-2">
                 {navLinks.map((link) => {
                   const active = activeSection === link.id;
