@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <button onClick={() => scrollTo('home')} className="flex items-center gap-3 text-left group" aria-label="Go to home">
-            <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shrink-0 border border-[rgba(212,176,122,0.3)] bg-[var(--bg-card)] shadow-[0_0_0_1px_rgba(212,176,122,0.1)] group-hover:border-[rgba(212,176,122,0.5)] transition-colors duration-300">
+            <span className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[rgba(212,176,122,0.35)] bg-[var(--bg-card)] shadow-[0_0_0_1px_rgba(212,176,122,0.12),0_4px_16px_rgba(212,176,122,0.08)] group-hover:border-[rgba(212,176,122,0.55)] transition-all duration-300">
               <img
                 src="/images/navbar-logo.jpg"
                 alt="Zubair Mehmood logo"
