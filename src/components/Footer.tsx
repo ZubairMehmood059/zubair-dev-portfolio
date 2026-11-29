@@ -28,10 +28,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin, onOpenNotFound }) =
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-6 items-start">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3">
-                <span className="relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
-                  <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-[#D4B07A] via-[#C9A86C] to-[#A8895C] opacity-90" />
-                  <span className="absolute inset-[1px] rounded-[10px] bg-[var(--bg-primary)]/92" />
-                  <span className="relative text-[11px] font-bold tracking-wide text-[var(--accent-primary)] font-heading">ZM</span>
+                <span className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[rgba(212,176,122,0.35)] bg-[var(--bg-card)] shadow-[0_0_0_1px_rgba(212,176,122,0.12),0_4px_16px_rgba(212,176,122,0.08)]">
+                  <img
+                    src="/images/navbar-logo.jpg"
+                    alt="Zubair Mehmood logo"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/5 pointer-events-none" />
                 </span>
                 <div>
                   <div className="text-sm font-semibold text-[var(--text-primary)]">{hero.name}</div>
